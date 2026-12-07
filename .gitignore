@@ -1,0 +1,77 @@
+# ==============================================================================
+# .NET / Visual Studio
+# ==============================================================================
+bin/
+obj/
+out/
+artifacts/
+packages/
+TestResults/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+*.trx
+*.coverage
+*.coveragexml
+coverage*.xml
+coverage*.json
+coverage*.info
+
+# Local tool / assistant state
+.qodo/
+
+# ==============================================================================
+# SECURITY GUARD RAIL: Secrets, Credentials, Keys & Environment
+# ==============================================================================
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.pkcs12
+id_rsa
+id_ed25519
+*.cer
+*.crt
+
+# Cloud credentials & service accounts
+*credentials*.json
+service-account*.json
+gcp-key*.json
+client_secret*.json
+firebase-adminsdk*.json
+
+# Authentication tokens & local secrets
+auth.json
+tokens.json
+secrets.json
+secrets.yaml
+secrets.yml
+.npmrc
+.pypirc
+
+# Mobile / Desktop keystores & signing
+*.keystore
+*.jks
+
+# Operating System & IDE noise
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
