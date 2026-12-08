@@ -1,5 +1,19 @@
 public readonly struct MonthDay : IComparable<MonthDay>
 {
+    public int Month { get; }
+    public int Day {get; }
+
+    public MonthDay(int month, int day)
+    {
+        if (month < 1 || month > 12)
+            throw new ArgumentOutOfRangeException(nameof(month), "Month must be between 1 and 12.");
+        if (day < 1 || day > DateTime.DaysInMonth(2000, month)) // Year 2000 is a leap year
+            throw new ArgumentOutOfRangeException(nameof(day), $"Day must be valid for month {month}.");
+
+        Month = month;
+        Day = day;
+    }
+
     public int CompareTo(MonthDay other)
     {
         throw new NotImplementedException();
