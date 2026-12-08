@@ -4,7 +4,8 @@
     {
         var calculator = CreateCheckoutCalculator();
 
-        Console.WriteLine("Hello, World!");
+        ChristmasShoppingAtTheGroceryStore(calculator);
+        BuyingFood(calculator);
     }
 
     static ICheckoutCalculator CreateCheckoutCalculator()
@@ -21,8 +22,32 @@
             new SeasonalDiscountRule(ProductCategory.Christmas, christmasTiers),
             new SeniorHourDiscountRule(TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m)
         };
-        
+
         IDiscountPolicy discountPolicy = new BestDiscountWinsPolicy();
+        
         return new CheckoutCalculator(discountPolicy, discountRules);
+    }
+
+    private static void ChristmasShoppingAtTheGroceryStore(ICheckoutCalculator calculator)
+    {
+        var cart = new List<CartItem>
+        {
+            CartItem.CreateUnitPricedItem("Lights", ProductCategory.Christmas, 5.99m, 10),
+            CartItem.CreateUnitPricedItem("Tree", ProductCategory.Christmas, 169m, 1),
+            CartItem.CreateUnitPricedItem("Ornaments", ProductCategory.Christmas, 8m, 15)
+        };
+
+        var total = calculator.Calculate(cart, new CheckoutContext(new DateTime(2020, 11, 30)));
+
+        Console.WriteLine(total);
+
+        var totalAfterChristmas = calculator.Calculate(cart, new CheckoutContext(new DateTime(2020, 12, 30)));
+
+        Console.WriteLine(totalAfterChristmas);
+    }
+
+    private static void BuyingFood(ICheckoutCalculator calculator)
+    {
+        throw new NotImplementedException();
     }
 }
