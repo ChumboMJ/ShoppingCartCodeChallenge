@@ -6,11 +6,11 @@ public enum Month
 public readonly struct MonthDay : IComparable<MonthDay>
 {
     public Month Month { get; }
-    public int Day {get; }
+    public int Day { get; }
 
     public MonthDay(Month month, int day)
     {
-        if (!Enum.IsDefined(typeof(Month), month))
+        if (!Enum.IsDefined(month))
             throw new ArgumentOutOfRangeException(nameof(month), "Invalid month.");
 
         if (day < 1 || day > DateTime.DaysInMonth(2024, (int)month)) //2024 is a leap year
@@ -36,10 +36,16 @@ public sealed class SeasonalDiscountTier
     public MonthDay Start { get; }
     public MonthDay End { get; }
     public decimal DiscountRate { get; }
+    
     public SeasonalDiscountTier(MonthDay start, MonthDay end, decimal discountRate)
     {
+        if (start.Day == 0)
+            throw new ArgumentException("Start date must be initialized.", nameof(start));
+        if (end.Day == 0)
+            throw new ArgumentException("End date must be initialized.", nameof(end));
         if (discountRate < 0m || discountRate > 1m)
             throw new ArgumentOutOfRangeException(nameof(discountRate), "Discount rate must be between 0 and 1.");
+
         Start = start;
         End = end;
         DiscountRate = discountRate;
