@@ -11,7 +11,7 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
         TimeSpan startInclusive,
         TimeSpan endExclusive,
         decimal discountRate)
-        : this([targetCategory], startInclusive, endExclusive, discountRate, requiredGroup)
+        : this([targetCategory], startInclusive, endExclusive, discountRate)
     {
     }
 
