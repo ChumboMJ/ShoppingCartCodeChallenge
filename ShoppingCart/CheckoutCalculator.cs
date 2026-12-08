@@ -1,12 +1,20 @@
 public sealed class CheckoutCalculator : ICheckoutCalculator
 {
+    private readonly IReadOnlyList<IDiscountRule> _discountRules;
     private readonly IDiscountPolicy _discountPolicy;
-    private readonly IEnumerable<IDiscountRule> _discountRules;
 
     public CheckoutCalculator(IDiscountPolicy discountPolicy, IEnumerable<IDiscountRule> discountRules)
     {
-        _discountPolicy = discountPolicy;
-        _discountRules = discountRules;
+        if (discountRules == null)
+            throw new ArgumentNullException(nameof(discountRules));
+
+        _discountRules = discountRules.ToList();
+
+        if (_discountRules.Any(rule => rule == null))
+            throw new ArgumentException("Discount rules cannot contain null entries.", nameof(discountRules));
+
+        _discountPolicy = discountPolicy
+            ?? throw new ArgumentNullException(nameof(discountPolicy));
     }
 
     public decimal Calculate(IEnumerable<CartItem> items, CheckoutContext context)
