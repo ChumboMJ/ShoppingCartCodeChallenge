@@ -1,11 +1,3 @@
-[Flags]
-public enum CustomerGroup
-{
-    None = 0,
-    Senior = 1,
-    FirstResponder = 2
-}
-
 public sealed class CheckoutContext
 {
     public DateTime CheckoutDate { get; }

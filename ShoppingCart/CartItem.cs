@@ -1,10 +1,3 @@
-    public enum ProductCategory
-    {
-        General,
-        Christmas,
-        Food
-    }
-
     public interface IPricingMeasure
     {
         decimal CalculateSubtotal(decimal unitPrice);
