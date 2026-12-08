@@ -70,11 +70,11 @@ public sealed class SeasonalDiscountRule : IDiscountRule
     {
         if (!Enum.IsDefined(targetCategory))
             throw new ArgumentOutOfRangeException(nameof(targetCategory), "Invalid product category.");
-            
+
         ArgumentNullException.ThrowIfNull(tiers);
 
         _targetCategory = targetCategory;
-        _tiers = tiers?.ToList() ?? throw new ArgumentNullException(nameof(tiers));
+        _tiers = tiers.ToList();
 
         if (!_tiers.Any())
             throw new ArgumentException("At least one discount tier must be provided.", nameof(tiers));
