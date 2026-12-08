@@ -19,7 +19,12 @@ public sealed class CheckoutCalculator : ICheckoutCalculator
 
     public decimal Calculate(IEnumerable<CartItem> items, CheckoutContext context)
     {
-        decimal totalPrice = 0m;
+        if (items == null)
+            throw new ArgumentNullException(nameof(items));
+        if (context == null)
+            throw new ArgumentNullException(nameof(context));
+
+        decimal total = 0m;
 
         foreach (var item in items)
         {
