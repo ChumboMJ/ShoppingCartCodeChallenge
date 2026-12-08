@@ -18,7 +18,7 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
                context.CheckoutDate.TimeOfDay <= _endTime;
     }
 
-    public decimal GetDiscountedRate(CartItem item, CheckoutContext context)
+    public decimal GetDiscountRate(CartItem item, CheckoutContext context)
     {
         return _discountRate;
     }

@@ -28,21 +28,22 @@ public sealed class CheckoutCalculator : ICheckoutCalculator
 
         foreach (var item in items)
         {
-            decimal basePrice = item.GetBasePrice();
-            var applicableDiscountRates = new List<decimal>();
-
-            foreach (var rule in _discountRules)
-            {
-                if (rule.IsApplicable(item, context))
-                {
-                    applicableDiscountRates.Add(rule.GetDiscountedRate(item, context));
-                }
-            }
-
-            decimal finalPrice = _discountPolicy.Apply(basePrice, applicableDiscountRates);
-            totalPrice += finalPrice;
+            if (item == null)
+                throw new ArgumentException("Cart cannot contain null items.", nameof(items));
+            total += CalculateItemTotal(item, context);
         }
 
-        return totalPrice;
+        return total;
+    }
+
+    private decimal CalculateItemTotal(CartItem item, CheckoutContext context)
+    {
+        var basePrice = item.CalculateSubtotal();
+        
+        var applicableRates = _discountRules
+            .Where(rule => rule.IsApplicable(item, context))
+            .Select(rule => rule.GetDiscountRate(item, context));
+
+        return _discountPolicy.Apply(basePrice, applicableRates);
     }
 }
