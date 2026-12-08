@@ -22,7 +22,8 @@ public readonly struct MonthDay : IComparable<MonthDay>
 
     public int CompareTo(MonthDay other)
     {
-        throw new NotImplementedException();
+        var monthCompare = ((int)Month).CompareTo((int)other.Month);
+        return monthCompare != 0 ? monthCompare : Day.CompareTo(other.Day);
     }
 }
 
