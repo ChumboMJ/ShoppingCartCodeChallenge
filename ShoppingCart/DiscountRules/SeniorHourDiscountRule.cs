@@ -24,7 +24,7 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
         CustomerGroup requiredGroup = CustomerGroup.Senior)
     {
         ArgumentNullException.ThrowIfNull(targetCategories);
-        
+
         _targetCategories = new HashSet<ProductCategory>(targetCategories);
 
         if (_targetCategories.Count == 0)
@@ -50,13 +50,16 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
 
     public bool IsApplicable(CartItem item, CheckoutContext context)
     {
-        return context.HasGroup(CustomerGroup.Senior) &&
-               context.CheckoutDate.TimeOfDay >= _startTime &&
-               context.CheckoutDate.TimeOfDay <= _endTime;
+        ArgumentNullException.ThrowIfNull(item);
+        ArgumentNullException.ThrowIfNull(context);
+
+        var time = context.CheckoutDate.TimeOfDay;
+        
+        return _targetCategories.Contains(item.ProductCategory)
+            && context.HasGroup(_requiredGroup)
+            && time >= _startInclusive
+            && time < _endExclusive;
     }
 
-    public decimal GetDiscountRate(CartItem item, CheckoutContext context)
-    {
-        return _discountRate;
-    }
+    public decimal GetDiscountRate(CartItem item, CheckoutContext context) => IsApplicable(item, context) ? _discountRate : 0m;
 }
