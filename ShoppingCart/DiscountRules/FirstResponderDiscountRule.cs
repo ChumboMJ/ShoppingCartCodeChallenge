@@ -14,12 +14,11 @@
 
         public bool IsApplicable(CartItem item, CheckoutContext context)
         {
-            throw new NotImplementedException();
+            ArgumentNullException.ThrowIfNull(item);
+            ArgumentNullException.ThrowIfNull(context);
+            
+            return context.HasGroup(RequiredGroup);
         }
 
-        public decimal GetDiscountRate(CartItem item, CheckoutContext context)
-        {
-            throw new NotImplementedException();
-        }
-
+        public decimal GetDiscountRate(CartItem item, CheckoutContext context) => IsApplicable(item, context) ? _discountRate : 0m;
     }

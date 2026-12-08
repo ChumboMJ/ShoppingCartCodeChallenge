@@ -20,7 +20,8 @@
         var discountRules = new IDiscountRule[]
         {
             new SeasonalDiscountRule(ProductCategory.Christmas, christmasTiers),
-            new SeniorHourDiscountRule(ProductCategory.Food, TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m)
+            new SeniorHourDiscountRule(ProductCategory.Food, TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m),
+            new FirstResponderDiscountRule(0.05m)
         };
 
         IDiscountPolicy discountPolicy = new BestDiscountWinsPolicy();
