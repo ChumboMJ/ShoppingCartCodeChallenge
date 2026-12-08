@@ -24,7 +24,7 @@
             new FirstResponderDiscountRule(0.05m)
         };
 
-        IDiscountPolicy discountPolicy = new BestDiscountWinsPolicy();
+        IDiscountPolicy discountPolicy = new BestPlusStackableDiscountPolicy();
 
         return new CheckoutCalculator(discountPolicy, discountRules);
     }
