@@ -1,6 +1,24 @@
+public readonly struct MonthDay : IComparable<MonthDay>
+{
+    public int CompareTo(MonthDay other)
+    {
+        throw new NotImplementedException();
+    }
+}
+
 public sealed class SeasonalDiscountTier
 {
-
+    public MonthDay Start { get; }
+    public MonthDay End { get; }
+    public decimal DiscountRate { get; }
+    public SeasonalDiscountTier(MonthDay start, MonthDay end, decimal discountRate)
+    {
+        if (discountRate < 0m || discountRate > 1m)
+            throw new ArgumentOutOfRangeException(nameof(discountRate), "Discount rate must be between 0 and 1.");
+        Start = start;
+        End = end;
+        DiscountRate = discountRate;
+    }
 }
 
 public sealed class SeasonalDiscountRule : IDiscountRule
