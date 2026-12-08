@@ -5,6 +5,7 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
     private readonly TimeSpan _endExclusive;
     private readonly decimal _discountRate;
     private const CustomerGroup RequiredGroup = CustomerGroup.Senior;
+    public bool IsStackable => false;
 
     public SeniorHourDiscountRule(
         ProductCategory targetCategory,

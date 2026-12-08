@@ -1,4 +1,4 @@
 public interface IDiscountPolicy
 {
-    decimal Apply(decimal basePrice, IEnumerable<decimal> discountRates);
+    decimal Apply(decimal basePrice, IEnumerable<AppliedDiscount> discounts);
 }

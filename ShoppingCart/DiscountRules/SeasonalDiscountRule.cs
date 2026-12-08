@@ -3,6 +3,8 @@ public sealed class SeasonalDiscountRule : IDiscountRule
     private readonly ProductCategory _targetCategory;
     private readonly IReadOnlyList<SeasonalDiscountTier> _tiers;
 
+    public bool IsStackable => false;
+
     public SeasonalDiscountRule(ProductCategory targetCategory, IEnumerable<SeasonalDiscountTier> tiers)
     {
         if (!Enum.IsDefined(targetCategory))
