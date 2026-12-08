@@ -85,8 +85,16 @@ public sealed class SeasonalDiscountRule : IDiscountRule
 
     public decimal GetDiscountRate(CartItem item, CheckoutContext context)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(item);
+        ArgumentNullException.ThrowIfNull(context);
+
+        if (item.ProductCategory != _targetCategory)
+            return 0m;
+        
+        return FindMatchingTier(context.CheckoutDate)?.DiscountRate ?? 0m;
     }
+
+    private SeasonalDiscountTier? FindMatchingTier(DateTime date) => _tiers.FirstOrDefault(tier => tier.Contains(date));
 
     public bool IsApplicable(CartItem item, CheckoutContext context)
     {
