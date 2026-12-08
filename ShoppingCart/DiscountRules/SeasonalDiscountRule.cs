@@ -1,14 +1,20 @@
+public enum Month
+{
+    January = 1, February, March, April, May, June, July, August, September, October, November, December
+}
+
 public readonly struct MonthDay : IComparable<MonthDay>
 {
-    public int Month { get; }
+    public Month Month { get; }
     public int Day {get; }
 
-    public MonthDay(int month, int day)
+    public MonthDay(Month month, int day)
     {
-        if (month < 1 || month > 12)
-            throw new ArgumentOutOfRangeException(nameof(month), "Month must be between 1 and 12.");
-        if (day < 1 || day > DateTime.DaysInMonth(2000, month)) // Year 2000 is a leap year
-            throw new ArgumentOutOfRangeException(nameof(day), $"Day must be valid for month {month}.");
+        if (!Enum.IsDefined(typeof(Month), month))
+            throw new ArgumentOutOfRangeException(nameof(month), "Invalid month.");
+
+        if (day < 1 || day > DateTime.DaysInMonth(2024, (int)month)) //2024 is a leap year
+            throw new ArgumentOutOfRangeException(nameof(day), $"Invalid day {day} for {month}.");
 
         Month = month;
         Day = day;
