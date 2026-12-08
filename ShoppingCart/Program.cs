@@ -20,7 +20,7 @@
         var discountRules = new IDiscountRule[]
         {
             new SeasonalDiscountRule(ProductCategory.Christmas, christmasTiers),
-            new SeniorHourDiscountRule(TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m)
+            new SeniorHourDiscountRule(ProductCategory.Food, TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m)
         };
 
         IDiscountPolicy discountPolicy = new BestDiscountWinsPolicy();
@@ -64,7 +64,7 @@
         var seniorHourTotal = calculator.Calculate(
             cart,
             new CheckoutContext(new DateTime(2020, 11, 30, 7, 11, 0), CustomerGroup.Senior));
-            
+
         Console.WriteLine(seniorHourTotal);
     }
 }

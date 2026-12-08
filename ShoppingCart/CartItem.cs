@@ -1,6 +1,6 @@
     public enum ProductCategory
     {
-        Gneral,
+        General,
         Christmas,
         Food
     }
