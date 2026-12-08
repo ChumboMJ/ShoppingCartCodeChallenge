@@ -83,6 +83,15 @@ public sealed class SeasonalDiscountRule : IDiscountRule
             throw new ArgumentException("Discount tiers cannot contain null entries.", nameof(tiers));
     }
 
+    public bool IsApplicable(CartItem item, CheckoutContext context)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        ArgumentNullException.ThrowIfNull(context);
+        
+        return item.ProductCategory == _targetCategory
+            && FindMatchingTier(context.CheckoutDate) != null;
+    }
+
     public decimal GetDiscountRate(CartItem item, CheckoutContext context)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -95,9 +104,4 @@ public sealed class SeasonalDiscountRule : IDiscountRule
     }
 
     private SeasonalDiscountTier? FindMatchingTier(DateTime date) => _tiers.FirstOrDefault(tier => tier.Contains(date));
-
-    public bool IsApplicable(CartItem item, CheckoutContext context)
-    {
-        throw new NotImplementedException();
-    }
 }
