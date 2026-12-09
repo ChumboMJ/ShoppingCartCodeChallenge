@@ -19,7 +19,13 @@ public static class ServiceCollectionExtensions
             new SeasonalDiscountTier(new MonthDay(Month.December, 26), new MonthDay(Month.December, 31), 0.90m)
         };
 
-        services.AddScoped<ICheckoutCalculator, CheckoutCalculator>();
+        services.AddSingleton<IDiscountRule>(_ => new SeasonalDiscountRule(ProductCategory.Christmas, christmasTiers));
+        services.AddSingleton<IDiscountRule>(_ => new SeniorHourDiscountRule(ProductCategory.Food, TimeSpan.FromHours(7), TimeSpan.FromHours(9), 0.10m));
+        services.AddSingleton<IDiscountRule>(_ => new FirstResponderDiscountRule(0.05m));
+
+        services.AddSingleton<IDiscountPolicy, BestPlusStackableDiscountPolicy>();
+        services.AddSingleton<ICheckoutCalculator, CheckoutCalculator>();
+
         return services;
     }
 }
