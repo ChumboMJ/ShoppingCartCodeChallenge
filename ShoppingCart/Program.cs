@@ -1,10 +1,9 @@
-﻿using ShoppingCart.DiscountPolicies;
-using ShoppingCart.DiscountRules;
+﻿using Microsoft.Extensions.DependencyInjection;
 using ShoppingCart.Enums;
+using ShoppingCart.Extensions;
 using ShoppingCart.Helpers;
 using ShoppingCart.Interfaces;
 using ShoppingCart.Models;
-using ShoppingCart.Services;
 
 namespace ShoppingCart;
 
@@ -12,31 +11,14 @@ class Program
 {
     static void Main(string[] args)
     {
-        var calculator = CreateCheckoutCalculator();
+        using var serviceProvider = new ServiceCollection()
+            .AddShoppingCartServices()
+            .BuildServiceProvider();
 
+        var calculator = serviceProvider.GetRequiredService<ICheckoutCalculator>();
+        
         ChristmasShoppingAtTheGroceryStore(calculator);
         BuyingFood(calculator);
-    }
-
-    static ICheckoutCalculator CreateCheckoutCalculator()
-    {
-        var christmasTiers = new[]
-        {
-            new SeasonalDiscountTier(new MonthDay(Month.December, 1),  new MonthDay(Month.December, 14), 0.20m),
-            new SeasonalDiscountTier(new MonthDay(Month.December, 15), new MonthDay(Month.December, 25), 0.60m),
-            new SeasonalDiscountTier(new MonthDay(Month.December, 26), new MonthDay(Month.December, 31), 0.90m)
-        };
-
-        var discountRules = new IDiscountRule[]
-        {
-            new SeasonalDiscountRule(ProductCategory.Christmas, christmasTiers),
-            new SeniorHourDiscountRule(ProductCategory.Food, TimeSpan.FromHours(7), new TimeSpan(8, 59, 59), 0.10m),
-            new FirstResponderDiscountRule(0.05m)
-        };
-
-        IDiscountPolicy discountPolicy = new BestPlusStackableDiscountPolicy();
-
-        return new CheckoutCalculator(discountPolicy, discountRules);
     }
 
     private static void ChristmasShoppingAtTheGroceryStore(ICheckoutCalculator calculator)
