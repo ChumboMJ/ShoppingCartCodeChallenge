@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using System.Diagnostics.CodeAnalysis;
+using Microsoft.Extensions.DependencyInjection;
 using ShoppingCart.Enums;
 using ShoppingCart.Extensions;
 using ShoppingCart.Helpers;
@@ -7,6 +8,7 @@ using ShoppingCart.Models;
 
 namespace ShoppingCart;
 
+[ExcludeFromCodeCoverage]
 class Program
 {
     static void Main(string[] args)
