@@ -9,42 +9,43 @@ public class SeniorHourDiscountRuleTests
     private static SeniorHourDiscountRule CreateDefaultRule() =>
         new(ProductCategory.Food, TimeSpan.FromHours(7), TimeSpan.FromHours(9), 0.10m);
 
-    [Fact]
-    public void IsStackable_ReturnsFalse()
-    {
-        Assert.False(CreateDefaultRule().IsStackable);
-    }
-
     [Theory]
-    [InlineData(6, 59, 59, false, 0.00)]
-    [InlineData(7, 0, 0, true, 0.10)]
-    [InlineData(7, 11, 0, true, 0.10)]
-    [InlineData(8, 59, 59, true, 0.10)]
-    [InlineData(9, 0, 0, false, 0.00)]
-    public void SeniorDuringWindow_AppliesHalfOpenTimeBounds(
-        int hour, int minute, int second, bool expectedApplicable, decimal expectedRate)
+    [InlineData(7, 0, 0)]
+    [InlineData(7, 11, 0)]
+    [InlineData(8, 59, 59)]
+    public void Evaluate_SeniorWithinWindow_ReturnsNonStackableDiscount(int hour, int minute, int second)
     {
         var rule = CreateDefaultRule();
         var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
         var context = new CheckoutContext(new DateTime(2020, 11, 30, hour, minute, second), CustomerGroup.Senior);
 
-        Assert.Equal(expectedApplicable, rule.IsApplicable(item, context));
-        Assert.Equal(expectedRate, rule.GetDiscountRate(item, context));
+        Assert.Equal(new AppliedDiscount(0.10m, IsStackable: false), rule.Evaluate(item, context));
+    }
+
+    [Theory]
+    [InlineData(6, 59, 59)]
+    [InlineData(9, 0, 0)]
+    public void Evaluate_SeniorOutsideWindow_ReturnsNull(int hour, int minute, int second)
+    {
+        var rule = CreateDefaultRule();
+        var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
+        var context = new CheckoutContext(new DateTime(2020, 11, 30, hour, minute, second), CustomerGroup.Senior);
+
+        Assert.Null(rule.Evaluate(item, context));
     }
 
     [Fact]
-    public void NonSeniorDuringWindow_DoesNotApply()
+    public void Evaluate_NonSeniorDuringWindow_ReturnsNull()
     {
         var rule = CreateDefaultRule();
         var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
         var context = new CheckoutContext(new DateTime(2020, 11, 30, 7, 11, 0), CustomerGroup.None);
 
-        Assert.False(rule.IsApplicable(item, context));
-        Assert.Equal(0m, rule.GetDiscountRate(item, context));
+        Assert.Null(rule.Evaluate(item, context));
     }
 
     [Fact]
-    public void MultipleTargetCategories_AppliesToAllConfiguredCategories()
+    public void Evaluate_MultipleTargetCategories_AppliesToAllConfiguredCategories()
     {
         var rule = new SeniorHourDiscountRule(
             [ProductCategory.Food, ProductCategory.General],
@@ -57,9 +58,9 @@ public class SeniorHourDiscountRuleTests
         var generalItem = CartItem.CreateUnitPricedItem("Soap", ProductCategory.General, 3.99m, 1);
         var christmasItem = CartItem.CreateUnitPricedItem("Lights", ProductCategory.Christmas, 5.99m, 1);
 
-        Assert.True(rule.IsApplicable(foodItem, context));
-        Assert.True(rule.IsApplicable(generalItem, context));
-        Assert.False(rule.IsApplicable(christmasItem, context));
+        Assert.Equal(new AppliedDiscount(0.10m, IsStackable: false), rule.Evaluate(foodItem, context));
+        Assert.Equal(new AppliedDiscount(0.10m, IsStackable: false), rule.Evaluate(generalItem, context));
+        Assert.Null(rule.Evaluate(christmasItem, context));
     }
 
     [Fact]
@@ -84,15 +85,13 @@ public class SeniorHourDiscountRuleTests
     }
 
     [Fact]
-    public void Methods_NullArguments_ThrowArgumentNullException()
+    public void Evaluate_NullArguments_ThrowArgumentNullException()
     {
         var rule = CreateDefaultRule();
         var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
         var context = new CheckoutContext(new DateTime(2020, 11, 30, 7, 11, 0), CustomerGroup.Senior);
 
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(item, null!));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(item, null!));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(null!, context));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(item, null!));
     }
 }

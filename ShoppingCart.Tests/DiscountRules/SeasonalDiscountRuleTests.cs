@@ -21,58 +21,68 @@ public class SeasonalDiscountRuleTests
             ]);
     }
 
-    [Fact]
-    public void IsStackable_ReturnsFalse()
-    {
-        var rule = CreateChristmasRule();
-
-        Assert.False(rule.IsStackable);
-    }
-
     [Theory]
-    [InlineData(2020, 11, 30, false, 0.00)]
-    [InlineData(2020, 12, 1, true, 0.20)]
-    [InlineData(2020, 12, 14, true, 0.20)]
-    [InlineData(2020, 12, 15, true, 0.60)]
-    [InlineData(2020, 12, 25, true, 0.60)]
-    [InlineData(2020, 12, 26, true, 0.90)]
-    [InlineData(2020, 12, 31, true, 0.90)]
-    [InlineData(2021, 1, 1, false, 0.00)]
-    public void ChristmasTiers_ReturnExpectedApplicabilityAndRates(
-        int year, int month, int day, bool expectedApplicable, decimal expectedRate)
+    [InlineData(2020, 12, 1, 0.20)]
+    [InlineData(2020, 12, 14, 0.20)]
+    [InlineData(2020, 12, 15, 0.60)]
+    [InlineData(2020, 12, 25, 0.60)]
+    [InlineData(2020, 12, 26, 0.90)]
+    [InlineData(2020, 12, 31, 0.90)]
+    public void Evaluate_WithinChristmasTiers_ReturnsExpectedNonStackableDiscount(
+        int year, int month, int day, decimal expectedRate)
     {
         var rule = CreateChristmasRule();
         var item = CartItem.CreateUnitPricedItem("Tree", ProductCategory.Christmas, 169m, 1);
         var context = new CheckoutContext(new DateTime(year, month, day));
 
-        Assert.Equal(expectedApplicable, rule.IsApplicable(item, context));
-        Assert.Equal(expectedRate, rule.GetDiscountRate(item, context));
+        var result = rule.Evaluate(item, context);
+
+        Assert.Equal(new AppliedDiscount(expectedRate, IsStackable: false), result);
     }
 
     [Theory]
-    [InlineData(2020, 12, 30, true, 0.90)]
-    [InlineData(2021, 1, 15, true, 0.90)]
-    [InlineData(2021, 2, 1, false, 0.00)]
-    public void ExtendedToJanuary_AppliesClearanceRateAcrossNewYear(
-        int year, int month, int day, bool expectedApplicable, decimal expectedRate)
+    [InlineData(2020, 11, 30)]
+    [InlineData(2021, 1, 1)]
+    public void Evaluate_OutsideChristmasTiers_ReturnsNull(int year, int month, int day)
+    {
+        var rule = CreateChristmasRule();
+        var item = CartItem.CreateUnitPricedItem("Tree", ProductCategory.Christmas, 169m, 1);
+        var context = new CheckoutContext(new DateTime(year, month, day));
+
+        Assert.Null(rule.Evaluate(item, context));
+    }
+
+    [Theory]
+    [InlineData(2020, 12, 30, 0.90)]
+    [InlineData(2021, 1, 15, 0.90)]
+    public void Evaluate_ExtendedToJanuary_AppliesClearanceRateAcrossNewYear(
+        int year, int month, int day, decimal expectedRate)
     {
         var rule = CreateChristmasRule(extendIntoJanuary: true);
         var item = CartItem.CreateUnitPricedItem("Ornaments", ProductCategory.Christmas, 8m, 5);
         var context = new CheckoutContext(new DateTime(year, month, day));
 
-        Assert.Equal(expectedApplicable, rule.IsApplicable(item, context));
-        Assert.Equal(expectedRate, rule.GetDiscountRate(item, context));
+        Assert.Equal(new AppliedDiscount(expectedRate, IsStackable: false), rule.Evaluate(item, context));
     }
 
     [Fact]
-    public void NonTargetCategory_IsNotApplicableAndReturnsZero()
+    public void Evaluate_ExtendedToJanuary_AfterJanuaryReturnsNull()
+    {
+        var rule = CreateChristmasRule(extendIntoJanuary: true);
+        var item = CartItem.CreateUnitPricedItem("Ornaments", ProductCategory.Christmas, 8m, 5);
+        var context = new CheckoutContext(new DateTime(2021, 2, 1));
+
+        Assert.Null(rule.Evaluate(item, context));
+    }
+
+    [Fact]
+    public void Evaluate_NonTargetCategory_ReturnsNull()
     {
         var rule = CreateChristmasRule();
         var foodItem = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
         var context = new CheckoutContext(new DateTime(2020, 12, 20));
 
-        Assert.False(rule.IsApplicable(foodItem, context));
-        Assert.Equal(0m, rule.GetDiscountRate(foodItem, context));
+        Assert.Null(rule.Evaluate(foodItem, context));
     }
 
     [Fact]
@@ -87,15 +97,13 @@ public class SeasonalDiscountRuleTests
     }
 
     [Fact]
-    public void Methods_NullArguments_ThrowArgumentNullException()
+    public void Evaluate_NullArguments_ThrowArgumentNullException()
     {
         var rule = CreateChristmasRule();
         var item = CartItem.CreateUnitPricedItem("Tree", ProductCategory.Christmas, 169m, 1);
         var context = new CheckoutContext(new DateTime(2020, 12, 20));
 
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(item, null!));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(item, null!));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(null!, context));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(item, null!));
     }
 }

@@ -11,7 +11,6 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
     private readonly TimeSpan _endExclusive;
     private readonly decimal _discountRate;
     private const CustomerGroup RequiredGroup = CustomerGroup.Senior;
-    public bool IsStackable => false;
 
     public SeniorHourDiscountRule(
         ProductCategory targetCategory,
@@ -52,18 +51,20 @@ public sealed class SeniorHourDiscountRule : IDiscountRule
         _discountRate = discountRate;
     }
 
-    public bool IsApplicable(CartItem item, CheckoutContext context)
+    public AppliedDiscount? Evaluate(CartItem item, CheckoutContext context)
     {
         ArgumentNullException.ThrowIfNull(item);
         ArgumentNullException.ThrowIfNull(context);
 
         var time = context.CheckoutDate.TimeOfDay;
 
-        return _targetCategories.Contains(item.ProductCategory)
+        var isApplicable = _targetCategories.Contains(item.ProductCategory)
             && context.HasGroup(RequiredGroup)
             && time >= _startInclusive
             && time < _endExclusive;
-    }
 
-    public decimal GetDiscountRate(CartItem item, CheckoutContext context) => IsApplicable(item, context) ? _discountRate : 0m;
+        return isApplicable
+            ? new AppliedDiscount(_discountRate, IsStackable: false)
+            : null;
+    }
 }

@@ -6,30 +6,21 @@ namespace ShoppingCart.Tests.DiscountRules;
 
 public class FirstResponderDiscountRuleTests
 {
-    [Fact]
-    public void IsStackable_ReturnsTrue()
-    {
-        var rule = new FirstResponderDiscountRule(0.05m);
-
-        Assert.True(rule.IsStackable);
-    }
-
     [Theory]
     [InlineData(ProductCategory.General)]
     [InlineData(ProductCategory.Christmas)]
     [InlineData(ProductCategory.Food)]
-    public void FirstResponder_AppliesToAllCategories(ProductCategory category)
+    public void Evaluate_FirstResponder_ReturnsStackableDiscountForAllCategories(ProductCategory category)
     {
         var rule = new FirstResponderDiscountRule(0.05m);
         var item = CartItem.CreateUnitPricedItem("Item", category, 10m, 1);
         var context = new CheckoutContext(new DateTime(2020, 6, 15), CustomerGroup.FirstResponder);
 
-        Assert.True(rule.IsApplicable(item, context));
-        Assert.Equal(0.05m, rule.GetDiscountRate(item, context));
+        Assert.Equal(new AppliedDiscount(0.05m, IsStackable: true), rule.Evaluate(item, context));
     }
 
     [Fact]
-    public void CombinedSeniorAndFirstResponder_Applies()
+    public void Evaluate_CombinedSeniorAndFirstResponder_ReturnsStackableDiscount()
     {
         var rule = new FirstResponderDiscountRule(0.05m);
         var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
@@ -37,19 +28,17 @@ public class FirstResponderDiscountRuleTests
             new DateTime(2020, 11, 30, 7, 11, 0),
             CustomerGroup.Senior | CustomerGroup.FirstResponder);
 
-        Assert.True(rule.IsApplicable(item, context));
-        Assert.Equal(0.05m, rule.GetDiscountRate(item, context));
+        Assert.Equal(new AppliedDiscount(0.05m, IsStackable: true), rule.Evaluate(item, context));
     }
 
     [Fact]
-    public void NonFirstResponder_DoesNotApply()
+    public void Evaluate_NonFirstResponder_ReturnsNull()
     {
         var rule = new FirstResponderDiscountRule(0.05m);
         var item = CartItem.CreateUnitPricedItem("Salad", ProductCategory.Food, 6.99m, 1);
         var context = new CheckoutContext(new DateTime(2020, 11, 30), CustomerGroup.Senior);
 
-        Assert.False(rule.IsApplicable(item, context));
-        Assert.Equal(0m, rule.GetDiscountRate(item, context));
+        Assert.Null(rule.Evaluate(item, context));
     }
 
     [Theory]
@@ -61,15 +50,13 @@ public class FirstResponderDiscountRuleTests
     }
 
     [Fact]
-    public void Methods_NullArguments_ThrowArgumentNullException()
+    public void Evaluate_NullArguments_ThrowArgumentNullException()
     {
         var rule = new FirstResponderDiscountRule(0.05m);
         var item = CartItem.CreateUnitPricedItem("Item", ProductCategory.General, 10m, 1);
         var context = new CheckoutContext(new DateTime(2020, 6, 15), CustomerGroup.FirstResponder);
 
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.IsApplicable(item, null!));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(null!, context));
-        Assert.Throws<ArgumentNullException>(() => rule.GetDiscountRate(item, null!));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(null!, context));
+        Assert.Throws<ArgumentNullException>(() => rule.Evaluate(item, null!));
     }
 }
