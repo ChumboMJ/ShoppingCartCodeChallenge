@@ -38,6 +38,13 @@ public class CartItemTests
     }
 
     [Fact]
+    public void Constructor_InvalidProductCategory_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new CartItem("Lights", (ProductCategory)99, 5.99m, new UnitPricing(1)));
+    }
+
+    [Fact]
     public void Constructor_NegativeUnitPrice_ThrowsArgumentOutOfRangeException()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
