@@ -19,6 +19,7 @@ class Program
         
         ChristmasShoppingAtTheGroceryStore(calculator);
         BuyingFood(calculator);
+        FirstResponderHolidayShopping(calculator);
     }
 
     private static void ChristmasShoppingAtTheGroceryStore(ICheckoutCalculator calculator)
@@ -59,5 +60,28 @@ class Program
             new CheckoutContext(new DateTime(2020, 11, 30, 7, 11, 0), CustomerGroup.Senior));
 
         Console.WriteLine($"Senior Hour Food Shopping Total (11/30, 7:11 AM): {seniorHourTotal.ToUsd()}");
+    }
+
+    private static void FirstResponderHolidayShopping(ICheckoutCalculator calculator)
+    {
+        var cart = new List<CartItem>
+        {
+            CartItem.CreateUnitPricedItem("Wreath", ProductCategory.Christmas, 24.99m, 2),
+            CartItem.CreateUnitPricedItem("Stockings", ProductCategory.Christmas, 9.99m, 4),
+            CartItem.CreateWeightPricedItem("Chicken Breast", ProductCategory.Food, 6.49m, 2.0m),
+            CartItem.CreateUnitPricedItem("Sourdough Bread", ProductCategory.Food, 5.99m, 1)
+        };
+
+        var dec17 = new DateTime(2020, 12, 17, 14, 0, 0);
+
+        var regularTotal = calculator.Calculate(cart, new CheckoutContext(dec17));
+
+        Console.WriteLine($"Mixed Cart Total (12/17, Regular): {regularTotal.ToUsd()}");
+
+        var firstResponderTotal = calculator.Calculate(
+            cart,
+            new CheckoutContext(dec17, CustomerGroup.FirstResponder));
+
+        Console.WriteLine($"Mixed Cart Total (12/17, First Responder): {firstResponderTotal.ToUsd()}");
     }
 }
