@@ -38,6 +38,7 @@ class Program
         var totalAfterChristmas = calculator.Calculate(cart, new CheckoutContext(new DateTime(2020, 12, 30)));
 
         Console.WriteLine($"Christmas Shopping Total After Christmas (12/30): {totalAfterChristmas.ToUsd()}");
+        Console.WriteLine();
     }
 
     private static void BuyingFood(ICheckoutCalculator calculator)
@@ -60,6 +61,7 @@ class Program
             new CheckoutContext(new DateTime(2020, 11, 30, 7, 11, 0), CustomerGroup.Senior));
 
         Console.WriteLine($"Senior Hour Food Shopping Total (11/30, 7:11 AM): {seniorHourTotal.ToUsd()}");
+        Console.WriteLine();
     }
 
     private static void FirstResponderHolidayShopping(ICheckoutCalculator calculator)
