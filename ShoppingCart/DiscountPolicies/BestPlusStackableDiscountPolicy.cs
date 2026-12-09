@@ -1,4 +1,5 @@
 using ShoppingCart.Models;
+using ShoppingCart.Interfaces;
 
 namespace ShoppingCart.DiscountPolicies;
 

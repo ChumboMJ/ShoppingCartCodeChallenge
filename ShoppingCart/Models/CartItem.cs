@@ -1,3 +1,7 @@
+    using ShoppingCart.Enums;
+    using ShoppingCart.Interfaces;
+    using ShoppingCart.Pricing;
+    
     namespace ShoppingCart.Models;
     
     public sealed class CartItem

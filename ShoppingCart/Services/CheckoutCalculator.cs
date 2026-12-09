@@ -1,3 +1,6 @@
+using ShoppingCart.Interfaces;
+using ShoppingCart.Models;
+
 namespace ShoppingCart.Services;
 
 public sealed class CheckoutCalculator : ICheckoutCalculator

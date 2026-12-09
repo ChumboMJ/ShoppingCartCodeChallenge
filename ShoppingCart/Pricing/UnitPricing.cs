@@ -1,3 +1,5 @@
+    using ShoppingCart.Interfaces;
+    
     namespace ShoppingCart.Pricing;
     
     public sealed class UnitPricing : IPricingMeasure

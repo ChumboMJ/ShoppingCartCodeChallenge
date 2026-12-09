@@ -1,3 +1,7 @@
+using ShoppingCart.Enums;
+using ShoppingCart.Interfaces;
+using ShoppingCart.Models;
+
 namespace ShoppingCart.DiscountRules;
 
 public sealed class SeniorHourDiscountRule : IDiscountRule

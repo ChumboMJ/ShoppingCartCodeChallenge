@@ -1,4 +1,12 @@
-﻿namespace ShoppingCart;
+﻿using ShoppingCart.DiscountPolicies;
+using ShoppingCart.DiscountRules;
+using ShoppingCart.Enums;
+using ShoppingCart.Helpers;
+using ShoppingCart.Interfaces;
+using ShoppingCart.Models;
+using ShoppingCart.Services;
+
+namespace ShoppingCart;
 
 class Program
 {
