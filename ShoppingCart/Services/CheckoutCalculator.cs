@@ -1,0 +1,51 @@
+using ShoppingCart.Interfaces;
+using ShoppingCart.Models;
+
+namespace ShoppingCart.Services;
+
+public sealed class CheckoutCalculator : ICheckoutCalculator
+{
+    private readonly IReadOnlyList<IDiscountRule> _discountRules;
+    private readonly IDiscountPolicy _discountPolicy;
+
+    public CheckoutCalculator(IDiscountPolicy discountPolicy, IEnumerable<IDiscountRule> discountRules)
+    {
+        ArgumentNullException.ThrowIfNull(discountRules);
+
+        _discountRules = discountRules.ToList();
+
+        if (_discountRules.Any(rule => rule == null))
+            throw new ArgumentException("Discount rules cannot contain null entries.", nameof(discountRules));
+
+        _discountPolicy = discountPolicy
+            ?? throw new ArgumentNullException(nameof(discountPolicy));
+    }
+
+    public decimal Calculate(IEnumerable<CartItem> items, CheckoutContext context)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        ArgumentNullException.ThrowIfNull(context);
+
+        decimal total = 0m;
+
+        foreach (var item in items)
+        {
+            if (item == null)
+                throw new ArgumentException("Cart cannot contain null items.", nameof(items));
+            total += CalculateItemTotal(item, context);
+        }
+
+        return total;
+    }
+
+    private decimal CalculateItemTotal(CartItem item, CheckoutContext context)
+    {
+        var basePrice = item.CalculateSubtotal();
+        
+        var applicableDiscounts = _discountRules
+            .Select(rule => rule.Evaluate(item, context))
+            .OfType<AppliedDiscount>();
+
+        return _discountPolicy.Apply(basePrice, applicableDiscounts);
+    }
+}
