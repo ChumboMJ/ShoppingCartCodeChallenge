@@ -10,8 +10,7 @@ public sealed class CheckoutCalculator : ICheckoutCalculator
 
     public CheckoutCalculator(IDiscountPolicy discountPolicy, IEnumerable<IDiscountRule> discountRules)
     {
-        if (discountRules == null)
-            throw new ArgumentNullException(nameof(discountRules));
+        ArgumentNullException.ThrowIfNull(discountRules);
 
         _discountRules = discountRules.ToList();
 
@@ -24,10 +23,8 @@ public sealed class CheckoutCalculator : ICheckoutCalculator
 
     public decimal Calculate(IEnumerable<CartItem> items, CheckoutContext context)
     {
-        if (items == null)
-            throw new ArgumentNullException(nameof(items));
-        if (context == null)
-            throw new ArgumentNullException(nameof(context));
+        ArgumentNullException.ThrowIfNull(items);
+        ArgumentNullException.ThrowIfNull(context);
 
         decimal total = 0m;
 

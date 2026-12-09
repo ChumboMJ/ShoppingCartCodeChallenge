@@ -9,15 +9,23 @@ A .NET 10 shopping cart coding challenge solution.
 ## Getting Started
 
 ```bash
-# Restore dependencies and build
-dotnet build ShoppingCart/ShoppingCart.csproj
+# Restore dependencies and build the solution
+dotnet build
 
 # Run the application
 dotnet run --project ShoppingCart/ShoppingCart.csproj
 
-# Run tests (once test projects are added)
+# Run all unit tests
 dotnet test
+
+# Run unit tests with code coverage (Cobertura XML)
+dotnet test --collect:"XPlat Code Coverage"
 ```
+
+## Project Structure
+
+- `ShoppingCart/` — .NET 10 console app refactored with SOLID principles and Dependency Injection (`DiscountRules/`, `DiscountPolicies/`, `Pricing/`, `Models/`, `Enums/`, `Interfaces/`, `Services/`, `Extensions/`, `Helpers/`).
+- `ShoppingCart.Tests/` — xUnit test suite mirroring `ShoppingCart/` with Coverlet code coverage.
 
 ## Branching & Commit Conventions
 
