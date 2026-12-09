@@ -6,16 +6,18 @@ namespace ShoppingCart.Models;
 
 public sealed class CartItem
 {
-    public string ProductName { get; set; }
-    public ProductCategory ProductCategory { get; set; }
-    public decimal UnitPrice { get; set; }
-    public IPricingMeasure Measure { get; set; }
+    public string ProductName { get; }
+    public ProductCategory ProductCategory { get; }
+    public decimal UnitPrice { get; }
+    public IPricingMeasure Measure { get; }
 
     public CartItem(string productName, ProductCategory productCategory, decimal unitPrice, IPricingMeasure measure)
     {
-        if(string.IsNullOrWhiteSpace(productName))
+        if (string.IsNullOrWhiteSpace(productName))
             throw new ArgumentException("Product name is required.", nameof(productName));
-        if(unitPrice < 0m)  
+        if (!Enum.IsDefined(productCategory))
+            throw new ArgumentOutOfRangeException(nameof(productCategory), "Invalid product category.");
+        if (unitPrice < 0m)
             throw new ArgumentOutOfRangeException(nameof(unitPrice), "Unit price cannot be negative.");
 
         ProductName = productName;
