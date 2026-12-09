@@ -43,8 +43,8 @@ public sealed class CheckoutCalculator : ICheckoutCalculator
         var basePrice = item.CalculateSubtotal();
         
         var applicableDiscounts = _discountRules
-            .Where(rule => rule.IsApplicable(item, context))
-            .Select(rule => new AppliedDiscount(rule.GetDiscountRate(item, context), rule.IsStackable));
+            .Select(rule => rule.Evaluate(item, context))
+            .OfType<AppliedDiscount>();
 
         return _discountPolicy.Apply(basePrice, applicableDiscounts);
     }
