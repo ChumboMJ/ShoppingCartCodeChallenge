@@ -1,3 +1,5 @@
+namespace ShoppingCart.DiscountRules;
+
 public sealed class SeniorHourDiscountRule : IDiscountRule
 {
     private readonly HashSet<ProductCategory> _targetCategories;

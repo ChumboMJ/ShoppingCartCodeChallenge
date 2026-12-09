@@ -1,3 +1,7 @@
+using ShoppingCart.Models;
+
+namespace ShoppingCart.DiscountPolicies;
+
 public sealed class BestPlusStackableDiscountPolicy : IDiscountPolicy
 {
     public decimal Apply(decimal basePrice, IEnumerable<AppliedDiscount> discounts)

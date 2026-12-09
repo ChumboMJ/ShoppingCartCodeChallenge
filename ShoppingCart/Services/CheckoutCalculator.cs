@@ -1,3 +1,5 @@
+namespace ShoppingCart.Services;
+
 public sealed class CheckoutCalculator : ICheckoutCalculator
 {
     private readonly IReadOnlyList<IDiscountRule> _discountRules;

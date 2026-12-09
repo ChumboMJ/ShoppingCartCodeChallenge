@@ -1,3 +1,5 @@
+    namespace ShoppingCart.Pricing;
+    
     public sealed class WeightPricing : IPricingMeasure
     {
         public decimal Weight { get; }

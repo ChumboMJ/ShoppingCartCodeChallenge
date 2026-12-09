@@ -1,3 +1,5 @@
+namespace ShoppingCart.Models;
+
 public readonly struct MonthDay : IComparable<MonthDay>
 {
     public Month Month { get; }

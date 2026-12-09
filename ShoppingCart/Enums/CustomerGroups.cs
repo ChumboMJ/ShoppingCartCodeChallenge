@@ -1,3 +1,5 @@
+namespace ShoppingCart.Enums;
+
 [Flags]
 public enum CustomerGroup
 {

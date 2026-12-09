@@ -1,5 +1,7 @@
 using System.Globalization;
 
+namespace ShoppingCart.Helpers;
+
 public static class CurrencyFormatter
 {
     private static readonly CultureInfo UsCulture = CultureInfo.GetCultureInfo("en-US");

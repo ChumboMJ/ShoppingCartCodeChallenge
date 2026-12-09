@@ -1,3 +1,5 @@
+namespace ShoppingCart.DiscountRules;
+
 public sealed class SeasonalDiscountRule : IDiscountRule
 {
     private readonly ProductCategory _targetCategory;

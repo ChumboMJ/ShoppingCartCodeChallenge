@@ -1,3 +1,5 @@
+namespace ShoppingCart.Models;
+
 public sealed class CheckoutContext
 {
     public DateTime CheckoutDate { get; }

@@ -1,4 +1,4 @@
-public readonly record struct AppliedDiscount(decimal Rate, bool IsStackable);
+namespace ShoppingCart.Interfaces;
 
 public interface IDiscountRule {
     bool IsStackable { get ; }

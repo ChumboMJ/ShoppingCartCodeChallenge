@@ -1,3 +1,5 @@
+    namespace ShoppingCart.DiscountRules;
+    
     public sealed class FirstResponderDiscountRule : IDiscountRule
     {
         private const CustomerGroup RequiredGroup = CustomerGroup.FirstResponder;
@@ -6,7 +8,7 @@
 
         public bool IsStackable => true;
 
-    public FirstResponderDiscountRule(decimal discountRate)
+        public FirstResponderDiscountRule(decimal discountRate)
         {
             if (discountRate < 0m || discountRate > 1m)
                 throw new ArgumentOutOfRangeException(nameof(discountRate), "Discount rate must be between 0 and 1.");

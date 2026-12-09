@@ -1,3 +1,5 @@
+namespace ShoppingCart.Models;
+
 public sealed class SeasonalDiscountTier
 {
     public MonthDay Start { get; }

@@ -1,3 +1,5 @@
+    namespace ShoppingCart.Pricing;
+    
     public sealed class UnitPricing : IPricingMeasure
     {
         public int Quantity { get; }

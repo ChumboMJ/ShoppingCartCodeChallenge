@@ -1,3 +1,5 @@
+    namespace ShoppingCart.Models;
+    
     public sealed class CartItem
     {
         public string ProductName { get; set; }
